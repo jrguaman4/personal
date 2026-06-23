@@ -276,7 +276,19 @@
       border: 1px solid var(--line);
       border-radius: 6px;
       padding: 16px 18px;
-      background: rgba(255, 255, 255, .02)
+      background: rgba(255, 255, 255, .02);
+      transition: .2s;
+    }
+
+    .kpi.clickable {
+      cursor: pointer;
+    }
+
+    .kpi.clickable:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+      background: rgba(212, 175, 55, .05);
+      box-shadow: 0 8px 20px -8px rgba(0,0,0,.5);
     }
 
     .kpi .n {
@@ -590,6 +602,289 @@
       justify-content: flex-end
     }
 
+    /* ---------- DEPENDENCY CARDS (edit view) ---------- */
+    .depgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 8px
+    }
+
+    .depcard {
+      position: relative;
+      border-radius: 9px;
+      padding: 20px 20px 18px;
+      cursor: pointer;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      transition: .28s;
+      animation: rise .5s ease both;
+      background: linear-gradient(160deg, rgba(31, 55, 102, .4), rgba(15, 29, 61, .3));
+    }
+
+    .depcard:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow)
+    }
+
+    .depcard .st {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%
+    }
+
+    .depcard.done {
+      border-color: rgba(62, 207, 142, .5)
+    }
+
+    .depcard.done .st {
+      background: var(--ok);
+      box-shadow: 0 0 14px var(--ok)
+    }
+
+    .depcard.done:hover {
+      border-color: var(--ok)
+    }
+
+    .depcard.pend {
+      border-color: rgba(224, 85, 107, .5)
+    }
+
+    .depcard.pend .st {
+      background: var(--bad);
+      box-shadow: 0 0 14px var(--bad)
+    }
+
+    .depcard.pend:hover {
+      border-color: var(--bad)
+    }
+
+    .depcard h4 {
+      font-family: 'Oswald';
+      font-size: 1.02rem;
+      text-transform: uppercase;
+      color: var(--ink);
+      line-height: 1.15;
+      margin-bottom: 12px;
+      padding-left: 6px
+    }
+
+    .depcard .meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-left: 6px
+    }
+
+    .depcard .cnt {
+      font-family: 'Oswald';
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--gold-soft);
+      line-height: 1
+    }
+
+    .depcard .cnt small {
+      font-family: 'Spectral';
+      font-style: italic;
+      font-size: .72rem;
+      color: var(--ink-dim);
+      font-weight: 400;
+      display: block;
+      margin-top: 2px
+    }
+
+    .statetag {
+      font-family: 'Oswald';
+      font-size: .66rem;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      padding: 4px 10px;
+      border-radius: 20px
+    }
+
+    .statetag.done {
+      background: rgba(62, 207, 142, .15);
+      color: var(--ok);
+      border: 1px solid rgba(62, 207, 142, .4)
+    }
+
+    .statetag.pend {
+      background: rgba(224, 85, 107, .15);
+      color: var(--bad);
+      border: 1px solid rgba(224, 85, 107, .4)
+    }
+
+    .legend {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      margin: 4px 0 20px;
+      font-size: .82rem;
+      color: var(--ink-dim);
+      flex-wrap: wrap
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px
+    }
+
+    .dot.ok {
+      background: var(--ok)
+    }
+
+    .dot.bad {
+      background: var(--bad)
+    }
+
+    .backbtn {
+      font-family: 'Oswald';
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      font-size: .8rem;
+      background: none;
+      border: 1px solid var(--line);
+      color: var(--ink-dim);
+      padding: 8px 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: .2s
+    }
+
+    .backbtn:hover {
+      color: var(--gold-soft);
+      border-color: var(--gold-dim)
+    }
+
+    .home-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Oswald';
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      font-size: .82rem;
+      background: rgba(212, 175, 55, .06);
+      border: 1px solid var(--line);
+      color: var(--gold-soft);
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: .28s;
+      margin-bottom: 22px;
+    }
+
+    .home-back:hover {
+      background: rgba(212, 175, 55, .15);
+      border-color: var(--gold);
+      color: #fff;
+      transform: translateX(-3px);
+      box-shadow: 0 4px 18px -6px rgba(212, 175, 55, .3);
+    }
+
+    .home-back svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform .2s;
+    }
+
+    .home-back:hover svg {
+      transform: translateX(-3px);
+    }
+
+    /* ---------- REPORT TABLE (visualize) ---------- */
+    .report-h {
+      font-family: 'Oswald';
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--gold-soft);
+      font-size: 1.1rem;
+      margin: 26px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .report-h .btn {
+      margin-left: auto
+    }
+
+    .rtable {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: auto;
+      background: rgba(10, 20, 43, .4)
+    }
+
+    .rtable table {
+      min-width: auto
+    }
+
+    .rtable thead th {
+      position: sticky;
+      top: 0;
+      background: var(--navy-700)
+    }
+
+    .rtable .est {
+      font-size: .82rem;
+      padding-left: 8px;
+      padding-right: 8px
+    }
+
+    .rtable th.est {
+      font-size: .62rem;
+      white-space: nowrap
+    }
+
+    .rtable td.est.z {
+      color: rgba(159, 176, 208, .25)
+    }
+
+    .rtable tbody td {
+      font-size: .9rem
+    }
+
+    .rtable .num {
+      text-align: right;
+      font-family: 'Oswald';
+      font-weight: 500
+    }
+
+    .rtable tfoot td {
+      padding: 12px 14px;
+      font-family: 'Oswald';
+      text-transform: uppercase;
+      font-size: .82rem;
+      color: var(--gold-soft);
+      border-top: 2px solid var(--gold-dim);
+      background: var(--navy-700)
+    }
+
+    .bar {
+      display: inline-block;
+      height: 7px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--gold-dim), var(--gold-soft));
+      vertical-align: middle;
+      margin-left: 8px
+    }
+
     /* ---------- MISC ---------- */
     .empty {
       text-align: center;
@@ -703,10 +998,12 @@
   <div class="wrap">
 
     <header class="top">
-      <div class="crest">8</div>
+     <div class="logo-icon"><img
+        src="https://cdn.brandfetch.io/idBMnLXNaD/w/268/h/267/theme/light/logo.png?c=1dxbfHSJFAPEGdCLU4o5B"
+        alt="Escudo Policía Nacional del Ecuador" style="width: 80px; height: auto; display: block;"></div>
       <div>
-        <h1>Control de Personal</h1>
-        <div class="sub">Policía Nacional del Ecuador · Zona 8 · Talento Humano</div>
+        <h1>POLICIA NACIONAL DEL ECUADOR</h1>
+        <div class="sub">Comando Zona 8 - DMG</div>
       </div>
       <div class="right">
         <div><span id="connDot"></span><span id="connTxt">Conectando…</span></div>
@@ -714,24 +1011,17 @@
       </div>
     </header>
 
-    <nav class="menu">
-      <div class="tab active" data-view="home">Inicio</div>
-      <div class="tab" data-view="visual">Visualizar Datos</div>
-      <div class="tab" data-view="edit">Ingresar / Modificar</div>
-    </nav>
 
     <div id="cfgBanner" class="banner"></div>
 
     <!-- ============ HOME ============ -->
     <section id="view-home" class="view active">
       <div class="hero">
-        <h2>Sistema de Gestión</h2>
-        <p>Consulta detallada y administración del personal por dependencias</p>
+        <h2>Control De Parte Diario</h2>
       </div>
-      <div class="kpis" id="homeKpis"></div>
       <div class="cards">
         <div class="card" data-go="visual">
-          <div class="ic">📊</div>
+          <div class="ic">👮</div>
           <h3>Visualizar Datos</h3>
           <p>Tabla detallada de todo el personal con búsqueda, filtros por dependencia y estado, ordenamiento y
             exportación a CSV.</p>
@@ -744,10 +1034,20 @@
         </div>
       </div>
     </section>
+    
+    <div style="text-align: center;">
+  <p>GRAD. VILLARROEL TRUJILLO WALTER FERNANDO</p>
+  <h3>COMANDANTE DE LA ZONA 8</h3>
+</div>
 
     <!-- ============ VISUALIZE ============ -->
     <section id="view-visual" class="view">
+      <button class="home-back" onclick="show('home')">
+        <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Menú Inicial
+      </button>
       <div class="kpis" id="visKpis"></div>
+<div class="report-h" style="margin-top:30px">Detalle de personal</div>
       <div class="controls">
         <input class="search" id="vSearch" placeholder="Buscar por nombre, cédula, cargo…">
         <select id="vDep">
@@ -776,34 +1076,65 @@
           <tbody id="vBody"></tbody>
         </table>
       </div>
+      <div class="report-h">
+        Resumen por dependencia
+        <button class="btn" id="vPdf">🖨 Generar PDF de informe</button>
+      </div>
+      <div class="rtable">
+        <table>
+          <thead id="repHead"></thead>
+          <tbody id="repBody"></tbody>
+          <tfoot id="repFoot"></tfoot>
+        </table>
+      </div>
+
+      
     </section>
 
     <!-- ============ EDIT ============ -->
     <section id="view-edit" class="view">
-      <div class="depbar">
-        <select id="eDep" style="min-width:280px">
-          <option value="">— Selecciona una dependencia —</option>
-        </select>
-        <input class="search" id="eSearch" placeholder="Buscar dentro de la dependencia…" style="min-width:200px">
-        <span class="count-pill" id="eCount">0 registros</span>
-        <button class="btn" id="eNew" style="margin-left:auto">+ Nuevo registro</button>
+      <button class="home-back" onclick="show('home')">
+        <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Menú Inicial
+      </button>
+
+      <!-- Sub-vista: grilla de tarjetas -->
+      <div id="edGrid">
+        <div class="report-h" style="margin-bottom:6px">Dependencias</div>
+        <div class="legend">
+          <span><span class="dot bad"></span> Sin modificar hoy</span>
+          <span><span class="dot ok"></span> Modificada hoy</span>
+        </div>
+        <div class="depgrid" id="depGrid"></div>
       </div>
-      <div class="tablewrap">
-        <table id="eTable">
-          <thead>
-            <tr>
-              <th>Cédula</th>
-              <th>Grado</th>
-              <th>Nombres</th>
-              <th>Cargo / Función</th>
-              <th>Estado</th>
-              <th>Celular</th>
-              <th style="width:90px">Acciones</th>
-            </tr>
-          </thead>
-          <tbody id="eBody"></tbody>
-        </table>
+
+      <!-- Sub-vista: detalle de una dependencia -->
+      <div id="edDetail" style="display:none">
+        <div class="depbar">
+          <button class="backbtn" id="eBack">← Dependencias</button>
+          <h3 id="eDepTitle" style="font-size:1.15rem;color:var(--gold-soft);text-transform:uppercase"></h3>
+          <input class="search" id="eSearch" placeholder="Buscar…" style="min-width:200px">
+          <span class="count-pill" id="eCount">0 registros</span>
+          <button class="btn" id="eNew">+ Nuevo registro</button>
+        </div>
+        <div class="tablewrap">
+          <table id="eTable">
+            <thead>
+              <tr>
+                <th>Cédula</th>
+                <th>Grado</th>
+                <th>Nombres</th>
+                <th>Cargo / Función</th>
+                <th>Estado</th>
+                <th>Celular</th>
+                <th style="width:90px">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="eBody"></tbody>
+          </table>
+        </div>
       </div>
+
     </section>
 
   </div>
@@ -848,17 +1179,38 @@
        Los encuentras en: Supabase -> Project Settings -> API
        ================================================================= */
     const SUPABASE_URL = "https://motctnyovuoxdwdxthtv.supabase.co";
-    const SUPABASE_ANON = "sb_publishable_vzkhj0pC3rBIfN8Iccta3Q_MC6oA7W4";   // ← la copias completa
+    const SUPABASE_ANON = "sb_publishable_vzkhj0pC3rBIfN8Iccta3Q_MC6oA7W4";
     const TABLE = "personal";
     /* ================================================================= */
 
     const COLS = ["cedula", "grado", "nombres", "dependencia", "cargo_funcion", "novedades_alertas", "grupo", "estado", "celular"];
     const ESTADOS = ["PRESENTE", "FRANCO", "SERVICIO", "VACACIONES", "LICENCIA", "COMISION", "PERMISO", "CESE", "PASE", "PCIC", "DESCANSO MEDICO", "TRASLADO TEMPORAL", "TRASLADO OCASIONAL"];
 
-    let sb = null, DATA = [], sortKey = null, sortAsc = true, editingId = null;
+    // Normaliza variantes mal escritas de ESTADO para no duplicar columnas
+    const ESTADO_NORM = {
+      "LICIENCIA": "LICENCIA", "LICENCIA CON REMUNERACION": "LICENCIA",
+      "DESCASO MEDICO": "DESCANSO MEDICO",
+      "TRASLADO OCACIONAL": "TRASLADO OCASIONAL",
+      "SERVICIO (TURNO 24H00)": "SERVICIO"
+    };
+    function normEstado(e) {
+      e = (e || "").trim().toUpperCase();
+      if (!e) return "SIN ESTADO";
+      return ESTADO_NORM[e] || e;
+    }
+    // Lista de estados presentes en los datos, ordenados por frecuencia
+    function estadosPresentes() {
+      const c = {};
+      DATA.forEach(r => { const e = normEstado(r.estado); c[e] = (c[e] || 0) + 1; });
+      return Object.entries(c).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+    }
+
+    let sb = null, DATA = [], sortKey = null, sortAsc = true, editingId = null, currentDep = null;
 
     const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
     const esc = s => (s == null ? "" : String(s)).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const todayStr = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+    const isToday = ts => { if (!ts) return false; const d = new Date(ts); const l = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); return l === todayStr(); };
 
     function toast(msg, err) { const t = $("#toast"); t.textContent = msg; t.className = "toast show" + (err ? " err" : ""); setTimeout(() => t.className = "toast", 2600); }
 
@@ -893,7 +1245,6 @@
       const estados = [...new Set([...ESTADOS, ...DATA.map(r => r.estado).filter(Boolean)])];
       fill($("#vDep"), deps, 'Todas las dependencias');
       fill($("#vEstado"), [...new Set(DATA.map(r => r.estado).filter(Boolean))].sort(), 'Todos los estados');
-      fill($("#eDep"), deps, '— Selecciona una dependencia —');
       fill($("#f_dependencia"), deps, '', true);
       fill($("#f_estado"), estados, '', true);
       const gl = $("#gradosList"); gl.innerHTML = [...new Set(DATA.map(r => r.grado).filter(Boolean))].map(g => `<option value="${esc(g)}">`).join("");
@@ -913,18 +1264,63 @@
       return e ? `<span class="badge b-other">${esc(e)}</span>` : "";
     }
 
-    /* ---- HOME / KPIs ---- */
-    function renderKpis(target, rows) {
-      const present = rows.filter(r => (r.estado || "").toUpperCase() === "PRESENTE").length;
-      const alerts = rows.filter(r => (r.novedades_alertas || "").trim()).length;
-      const deps = new Set(rows.map(r => r.dependencia).filter(Boolean)).size;
-      $(target).innerHTML = [
-        [rows.length, "Total personal"], [present, "Presentes"],
-        [deps, "Dependencias"], [alerts, "Con novedades"]
-      ].map(([n, l]) => `<div class="kpi"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+    /* ---- VISUALIZE: KPIs + resumen ---- */
+    window.setFilterEstado = function(est) {
+      $("#vEstado").value = est;
+      renderVisual();
+    };
+
+    function renderVisKpis() {
+      const total = DATA.length;
+      const present = DATA.filter(r => normEstado(r.estado) === "PRESENTE").length;
+      const francos = DATA.filter(r => normEstado(r.estado) === "FRANCO").length;
+      const servicio = DATA.filter(r => normEstado(r.estado) === "SERVICIO").length;
+      const descanso = DATA.filter(r => normEstado(r.estado) === "DESCANSO MEDICO").length;
+
+      $("#visKpis").innerHTML = [
+        {n: total, l: "Total personal", e: ""},
+        {n: present, l: "Presentes", e: "PRESENTE"},
+        {n: francos, l: "Francos", e: "FRANCO"},
+        {n: servicio, l: "Servicio", e: "SERVICIO"},
+        {n: descanso, l: "Desc. Médico", e: "DESCANSO MEDICO"}
+      ].map(k => `<div class="kpi clickable" onclick="setFilterEstado('${k.e}')" title="Filtrar por ${k.l}"><div class="n">${k.n}</div><div class="l">${k.l}</div></div>`).join("");
+    }
+    function depSummary() {
+      const estados = estadosPresentes();
+      const m = {};
+      DATA.forEach(r => {
+        const d = r.dependencia || "(sin dependencia)";
+        if (!m[d]) { m[d] = { total: 0, nov: 0, est: {} }; estados.forEach(e => m[d].est[e] = 0); }
+        m[d].total++;
+        m[d].est[normEstado(r.estado)] = (m[d].est[normEstado(r.estado)] || 0) + 1;
+        if ((r.novedades_alertas || "").trim()) m[d].nov++;
+      });
+      return { estados, rows: Object.entries(m).map(([dep, v]) => ({ dep, ...v })).sort((a, b) => b.total - a.total) };
+    }
+    function renderSummary() {
+      const { estados, rows } = depSummary();
+      // Cabecera dinámica
+      const head = `<tr><th>Dependencia</th><th class="num">Total</th>` +
+        estados.map(e => `<th class="num est">${esc(e)}</th>`).join("") +
+        `<th class="num">Con nov.</th></tr>`;
+      $("#repHead").innerHTML = head;
+      // Cuerpo
+      $("#repBody").innerHTML = rows.map(r => `<tr>
+    <td>${esc(r.dep)}</td>
+    <td class="num">${r.total}</td>
+    ${estados.map(e => `<td class="num est ${r.est[e] ? '' : 'z'}">${r.est[e] || ""}</td>`).join("")}
+    <td class="num" style="color:${r.nov ? 'var(--warn)' : 'var(--ink-dim)'}">${r.nov}</td>
+  </tr>`).join("");
+      // Totales generales
+      const tot = {}; estados.forEach(e => tot[e] = 0);
+      DATA.forEach(r => tot[normEstado(r.estado)] = (tot[normEstado(r.estado)] || 0) + 1);
+      const tt = DATA.length, tn = DATA.filter(r => (r.novedades_alertas || "").trim()).length;
+      $("#repFoot").innerHTML = `<tr><td>Total general (${rows.length} deps.)</td><td class="num">${tt}</td>` +
+        estados.map(e => `<td class="num est">${tot[e] || 0}</td>`).join("") +
+        `<td class="num">${tn}</td></tr>`;
     }
 
-    /* ---- VISUALIZE ---- */
+    /* ---- VISUALIZE: tabla detalle ---- */
     function visRows() {
       let r = [...DATA];
       const q = $("#vSearch").value.trim().toLowerCase();
@@ -936,8 +1332,9 @@
       return r;
     }
     function renderVisual() {
+      renderVisKpis();
+      renderSummary();
       const rows = visRows();
-      renderKpis("#visKpis", rows);
       $("#vBody").innerHTML = rows.length ? rows.map(r => `<tr>
     <td>${esc(r.cedula)}</td><td>${esc(r.grado)}</td><td>${esc(r.nombres)}</td>
     <td>${esc(r.dependencia)}</td><td>${esc(r.cargo_funcion)}</td>
@@ -946,16 +1343,37 @@
         : `<tr><td colspan="9" class="empty">Sin resultados para los filtros aplicados.</td></tr>`;
     }
 
-    /* ---- EDIT ---- */
+    /* ---- EDIT: grilla de tarjetas por dependencia ---- */
+    function depModified(dep) {
+      // verde si algún registro de la dependencia fue actualizado hoy
+      return DATA.some(r => r.dependencia === dep && isToday(r.actualizado_en));
+    }
+    function renderDepGrid() {
+      const deps = uniqueDeps();
+      $("#depGrid").innerHTML = deps.map((dep, i) => {
+        const count = DATA.filter(r => r.dependencia === dep).length;
+        const done = depModified(dep);
+        return `<div class="depcard ${done ? 'done' : 'pend'}" style="animation-delay:${i * 0.03}s" onclick="openDep('${esc(dep).replace(/'/g, "\\'")}')">
+      <span class="st"></span>
+      <h4>${esc(dep)}</h4>
+      <div class="meta">
+        <div class="cnt">${count}<small>integrantes</small></div>
+        <span class="statetag ${done ? 'done' : 'pend'}">${done ? '✓ Modificada' : '● Pendiente'}</span>
+      </div>
+    </div>`;
+      }).join("");
+    }
+
+    /* ---- EDIT: detalle de una dependencia ---- */
     function editRows() {
-      const d = $("#eDep").value, q = $("#eSearch").value.trim().toLowerCase();
-      let r = DATA.filter(x => x.dependencia === d);
+      const q = $("#eSearch").value.trim().toLowerCase();
+      let r = DATA.filter(x => x.dependencia === currentDep);
       if (q) r = r.filter(x => COLS.some(c => (x[c] || "").toString().toLowerCase().includes(q)));
       return r;
     }
-    function renderEdit() {
-      const d = $("#eDep").value;
-      if (!d) { $("#eBody").innerHTML = `<tr><td colspan="7" class="empty">Selecciona una dependencia para administrar su personal.</td></tr>`; $("#eCount").textContent = "0 registros"; return; }
+    function renderEditDetail() {
+      if (!currentDep) return;
+      $("#eDepTitle").textContent = currentDep;
       const rows = editRows();
       $("#eCount").textContent = rows.length + " registro" + (rows.length === 1 ? "" : "s");
       $("#eBody").innerHTML = rows.length ? rows.map(r => `<tr>
@@ -967,7 +1385,24 @@
     </div></td></tr>`).join("")
         : `<tr><td colspan="7" class="empty">No hay registros en esta dependencia.</td></tr>`;
     }
-    function renderAll() { renderKpis("#homeKpis", DATA); renderVisual(); renderEdit(); }
+    window.openDep = function (dep) {
+      currentDep = dep;
+      $("#eSearch").value = "";
+      $("#edGrid").style.display = "none";
+      $("#edDetail").style.display = "block";
+      renderEditDetail();
+    };
+    function backToGrid() {
+      currentDep = null;
+      $("#edDetail").style.display = "none";
+      $("#edGrid").style.display = "block";
+      renderDepGrid();
+    }
+    function renderEdit() {
+      if (currentDep) { renderEditDetail(); }
+      else { renderDepGrid(); }
+    }
+    function renderAll() { renderVisual(); renderEdit(); }
 
     /* ---- MODAL ---- */
     function openModal() { $("#overlay").className = "overlay show"; }
@@ -975,7 +1410,7 @@
     function openNew() {
       editingId = null; $("#mTitle").textContent = "Nuevo registro";
       COLS.forEach(c => $("#f_" + c).value = "");
-      const d = $("#eDep").value; if (d) $("#f_dependencia").value = d;
+      if (currentDep) $("#f_dependencia").value = currentDep;
       openModal();
     }
     window.openEdit = function (id) {
@@ -1021,6 +1456,76 @@
       toast(rows.length + " registros exportados");
     }
 
+    /* ---- INFORME PDF (vía impresión del navegador) ---- */
+    function generarPDF() {
+      const resp = prompt("Nombre del Oficial de Semana:", "");
+      if (resp === null) return;
+      const oficial = resp.trim();
+      const { estados, rows } = depSummary();
+      const tt = DATA.length, tn = DATA.filter(r => (r.novedades_alertas || "").trim()).length;
+      const fecha = new Date().toLocaleDateString("es-EC", { year: "numeric", month: "long", day: "numeric" });
+      const tot = {}; estados.forEach(e => tot[e] = 0);
+      DATA.forEach(r => tot[normEstado(r.estado)] = (tot[normEstado(r.estado)] || 0) + 1);
+      const thEst = estados.map(e => `<th class="n est">${esc(e)}</th>`).join("");
+      const filas = rows.map(r => `<tr><td>${esc(r.dep)}</td><td class="n">${r.total}</td>` +
+        estados.map(e => `<td class="n">${r.est[e] || ""}</td>`).join("") +
+        `<td class="n">${r.nov}</td></tr>`).join("");
+      const footEst = estados.map(e => `<td class="n">${tot[e] || 0}</td>`).join("");
+      const html = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Informe de Personal - PNE Zona 8</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Segoe UI',Arial,sans-serif;color:#16294f;padding:30px 36px}
+    .hd{display:flex;align-items:center;gap:16px;border-bottom:3px solid #d4af37;padding-bottom:14px;margin-bottom:6px}
+    .crest{width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8cf7e,#d4af37 45%,#9c812a);display:grid;place-items:center;color:#0a142b;font-weight:700;font-size:1.4rem;font-family:Arial;flex:none}
+    h1{font-size:1.3rem;color:#0f1d3d;text-transform:uppercase;letter-spacing:.5px}
+    .sub{color:#6a7894;font-size:.84rem;margin-top:2px}
+    .meta{display:flex;gap:30px;margin:16px 0 18px;font-size:.88rem}
+    .meta b{color:#9c812a}
+    .kpis{display:flex;gap:12px;margin-bottom:18px}
+    .k{flex:1;border:1px solid #d9c98a;border-radius:7px;padding:10px 14px;background:#fbf7e9}
+    .k .n{font-size:1.5rem;font-weight:700;color:#9c812a}
+    .k .l{font-size:.68rem;text-transform:uppercase;color:#6a7894;letter-spacing:.5px}
+    table{width:100%;border-collapse:collapse;font-size:.78rem}
+    th{background:#16294f;color:#e8cf7e;text-align:left;padding:7px 8px;text-transform:uppercase;font-size:.62rem;letter-spacing:.3px}
+    th.n,td.n{text-align:right}
+    th.est{font-size:.55rem}
+    td{padding:6px 8px;border-bottom:1px solid #e4e7ef}
+    tr:nth-child(even) td{background:#f6f8fc}
+    tfoot td{font-weight:700;background:#16294f;color:#e8cf7e;border:none}
+    .firma{margin-top:54px;display:flex;justify-content:center}
+    .firma .box{text-align:center;min-width:300px}
+    .firma .line{border-top:1.5px solid #16294f;margin-bottom:6px}
+    .firma .rol{font-size:.8rem;text-transform:uppercase;letter-spacing:.5px;color:#16294f;font-weight:700}
+    .firma .nom{font-size:.86rem;color:#0f1d3d;margin-top:3px}
+    .ft{margin-top:26px;text-align:center;font-size:.72rem;color:#9aa6bd;border-top:1px solid #e4e7ef;padding-top:10px}
+    @media print{body{padding:0}@page{size:landscape;margin:14mm}}
+  </style></head><body>
+    <div class="hd"><div class="crest">8</div><div>
+      <h1>Informe de Personal por Dependencia</h1>
+      <div class="sub">Policía Nacional del Ecuador · Zona 8 · Talento Humano</div>
+    </div></div>
+    <div class="meta"><div>Fecha de emisión: <b>${fecha}</b></div><div>Dependencias: <b>${rows.length}</b></div><div>Total personal: <b>${tt}</b></div></div>
+    <div class="kpis">
+      <div class="k"><div class="n">${tt}</div><div class="l">Total personal</div></div>
+      <div class="k"><div class="n">${tn}</div><div class="l">Con novedades</div></div>
+      <div class="k"><div class="n">${rows.length}</div><div class="l">Dependencias</div></div>
+    </div>
+    <table><thead><tr><th>Dependencia</th><th class="n">Total</th>${thEst}<th class="n">Con nov.</th></tr></thead>
+    <tbody>${filas}</tbody>
+    <tfoot><tr><td>TOTAL GENERAL</td><td class="n">${tt}</td>${footEst}<td class="n">${tn}</td></tr></tfoot></table>
+    <div class="firma"><div class="box">
+      <div class="line"></div>
+      <div class="rol">Oficial de Semana</div>
+      <div class="nom">${oficial ? esc(oficial) : "&nbsp;"}</div>
+    </div></div>
+    <div class="ft">Documento generado automáticamente · Sistema de Control de Personal · Zona 8</div>
+    <script>window.onload=function(){window.print();}<\/script>
+  </body></html>`;
+      const w = window.open("", "_blank");
+      if (!w) { toast("Permite las ventanas emergentes para generar el PDF", true); return; }
+      w.document.write(html); w.document.close();
+    }
+
     /* ---- NAV ---- */
     function show(v) {
       $$(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === v));
@@ -1032,7 +1537,9 @@
     $$(".card").forEach(c => c.onclick = () => show(c.dataset.go));
     $("#vSearch").oninput = renderVisual; $("#vDep").onchange = renderVisual; $("#vEstado").onchange = renderVisual;
     $("#vExport").onclick = exportCSV;
-    $("#eDep").onchange = renderEdit; $("#eSearch").oninput = renderEdit;
+    $("#vPdf").onclick = generarPDF;
+    $("#eBack").onclick = backToGrid;
+    $("#eSearch").oninput = renderEditDetail;
     $("#eNew").onclick = openNew;
     $("#mClose").onclick = closeModal; $("#mCancel").onclick = closeModal; $("#mSave").onclick = saveRow;
     $("#overlay").onclick = e => { if (e.target === $("#overlay")) closeModal(); };
